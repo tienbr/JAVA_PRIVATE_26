@@ -15,12 +15,16 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public  Product findById (String id){
+    public  Product findById (String id) throws Exception{
+
         Product productFound = null ;
         for (int i = 0 ; i < products.size() ; i ++){
             if (products.get(i).getId().equals(id)){
                 productFound = products.get(i);
             }
+        }
+        if (productFound == null){
+            throw new Exception("Khong tim thay id sp");
         }
         return productFound;
     }

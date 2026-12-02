@@ -10,7 +10,8 @@ public class OrderServiceImpl implements OrderService {
     final List<Order> orders = new ArrayList<>();
 
     @Override
-    public void addOrder(Order order) {
+    public void addOrder(Order order)  {
+
         if (order != null) {
             orders.add(order);
             System.out.println("Thêm đơn hàng thành công!");
@@ -28,7 +29,8 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public void updateOrder(String id) {
+    public void updateOrder(String id) throws Exception {
+        boolean check = false;
         for (Order order : orders) {
             if (order.getId().equalsIgnoreCase(id)) {
                 System.out.println("Nhập số lượng mới: ");
@@ -39,21 +41,27 @@ public class OrderServiceImpl implements OrderService {
 
                 order.setQuantity(newQuantity);
                 System.out.println("Cập nhật đơn hàng thành công!");
-                return;
+                check = true;
+
             }
         }
-        System.out.println("Không tìm thấy đơn hàng có ID: " + id);
+        if (!check) {
+            throw new Exception("Id san pham ko hop le ");
+        }
     }
 
     @Override
-    public void deleteOrder(String id) {
+    public void deleteOrder(String id) throws Exception{
+        boolean check = false;
         for (int i = 0; i < orders.size(); i++) {
             if (orders.get(i).getId().equalsIgnoreCase(id)) {
                 orders.remove(i);
                 System.out.println("Đã xóa đơn hàng ID: " + id);
-                return;
+                check = true;
             }
         }
-        System.out.println("Không tìm thấy đơn hàng có ID: " + id);
+        if (!check) {
+            throw new Exception("Khong tim thay id");
+        }
     }
 }

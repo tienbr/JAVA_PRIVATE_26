@@ -68,8 +68,16 @@ public class HitShop {
 
     static void checkExpensve() {
         System.out.println("Nhap vao id cua sp");
-        String idP = sc.nextLine();
-        Product product = productService.findById(idP);
+        String idP;
+        idP = sc.nextLine();
+        Product product = null ;
+               try {
+                   product = productService.findById(idP);
+
+               } catch (Exception e) {
+                   System.out.println("San pham vua nhap co " + e.getMessage());
+               }
+
         if (product != null) {
             if (product.isExpensive()) {
                 System.out.println("San phan dat");
@@ -99,10 +107,15 @@ public class HitShop {
     public static void main(String[] args) {
 
 
-        int choice;
+        int choice = -1;
         do {
             printMenu();
+            try {
             choice = Integer.parseInt(sc.nextLine());
+            }catch (IllegalArgumentException e){
+                System.out.println("So vua nhap ko hop le \n Nhap lai");
+                continue;
+            }
 
             switch (choice) {
                 case 1 -> addOder();
@@ -110,12 +123,22 @@ public class HitShop {
                 case 3 -> {
                     System.out.print("Nhap id don hang can sua: ");
                     String idUpdate = sc.nextLine();
-                    orderService.updateOrder(idUpdate);
+                    try {
+                         orderService.updateOrder(idUpdate);
+                    }catch (Exception e){
+                        System.out.println(e.getMessage());
+                    }
+
                 }
                 case 4 -> {
                     System.out.print("Nhap id don hang can xoa: ");
                     String idDelete = sc.nextLine();
-                    orderService.deleteOrder(idDelete);
+                    try {
+                    orderService.deleteOrder(idDelete);}
+                    catch(Exception e) {
+                        System.out.println("Id ko hop le");
+
+                    }
                 }
                 case 5 -> checkExpensve();
                 case 6 -> payOrder();
